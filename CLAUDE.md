@@ -113,7 +113,7 @@ admit new ones, and at the same floor -- a baseline matches only at the floor it
 was recorded at:
 `cargo dry4rust --path "$PWD" --exclude "$PWD/xtask" --exclude "$PWD/core/tests" --exclude "$PWD/cli/tests" --min-nodes 25 --baseline "$PWD/dry4rust-baseline.json" baseline`.
 
-All twenty-two stern4rust rules apply, with nothing skipped, nothing
+All forty stern4rust rules (cargo-stern4rust 0.27.0) apply, with nothing skipped, nothing
 unconfigured and nothing baselined -- `stern4rust.toml` carries no `skip` and
 no `rules` selection. `docs/header.txt` holds the three-line header every `.rs`
 file carries, and `stern4rust.toml` names it -- in the config rather than the
