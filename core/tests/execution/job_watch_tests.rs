@@ -17,8 +17,8 @@ use std::task::Waker;
 fn watched(exit: Option<bool>, stdout: Option<&str>, expires: bool) -> (JobStatus, usize) {
     let kills = Arc::new(AtomicUsize::new(0));
     let process = ScriptedRunningJob::new(exit, stdout.map(String::from), kills.clone());
-    let watch = JobWatch::new(Arc::new(FakeJobClock::new(&[], expires)));
-    let status = Blocking::on(watch.status_of(Box::new(process)));
+    let watch = JobWatch::new(Box::new(process), Arc::new(FakeJobClock::new(&[], expires)));
+    let status = Blocking::on(watch.status());
     (status, kills.load(Ordering::SeqCst))
 }
 
@@ -29,8 +29,8 @@ fn status_of_a_job_still_running_before_its_deadline_is_pending() {
     // Arrange
     let kills = Arc::new(AtomicUsize::new(0));
     let process = ScriptedRunningJob::new(None, None, kills.clone());
-    let watch = JobWatch::new(Arc::new(FakeJobClock::new(&[], false)));
-    let mut status = pin!(watch.status_of(Box::new(process)));
+    let watch = JobWatch::new(Box::new(process), Arc::new(FakeJobClock::new(&[], false)));
+    let mut status = pin!(watch.status());
 
     // Act
     let polled = status

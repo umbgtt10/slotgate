@@ -52,8 +52,8 @@ impl JobRunner {
             stdout_path,
             stderr_path,
         } = started.launched;
-        let status = JobWatch::new(Arc::clone(&self.clock))
-            .status_of(process)
+        let status = JobWatch::new(process, Arc::clone(&self.clock))
+            .status()
             .await;
 
         JobOutcome {

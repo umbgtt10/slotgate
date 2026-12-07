@@ -17,17 +17,18 @@ const NO_TESTS_MARKER: &str = "running 0 tests";
 // killed. The wait is polled before the deadline, so a job that has exited is
 // done, whatever the clock says by then.
 pub struct JobWatch {
+    process: Box<dyn RunningJob>,
     clock: Arc<dyn JobClock>,
 }
 
 impl JobWatch {
-    pub fn new(clock: Arc<dyn JobClock>) -> Self {
-        Self { clock }
+    pub fn new(process: Box<dyn RunningJob>, clock: Arc<dyn JobClock>) -> Self {
+        Self { process, clock }
     }
 
-    pub async fn status_of(&self, mut process: Box<dyn RunningJob>) -> JobStatus {
+    pub async fn status(mut self) -> JobStatus {
         let finished = {
-            let mut waited = process.wait();
+            let mut waited = self.process.wait();
             let mut deadline = self.clock.deadline();
             poll_fn(|context| {
                 if let Poll::Ready(succeeded) = waited.as_mut().poll(context) {
@@ -38,10 +39,10 @@ impl JobWatch {
             .await
         };
         match finished {
-            Some(true) => Self::verdict_for(process.read_stdout()),
+            Some(true) => Self::verdict_for(self.process.read_stdout()),
             Some(false) => JobStatus::Failed,
             None => {
-                process.kill().await;
+                self.process.kill().await;
                 JobStatus::TimedOut
             }
         }
