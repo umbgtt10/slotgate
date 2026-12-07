@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-07
+
+`JobWatch` holds the job it watches, as stern4rust 0.27.0's
+`constructor-injection` asks. **Breaking for a caller of `slotgate-core`'s
+`execution::job_watch`**; a run's behaviour is unchanged.
+
 ### Changed
 - `JobWatch` holds the job it watches, for stern4rust 0.27.0's
   `constructor-injection` rule: `JobWatch::new` takes the `RunningJob` first
