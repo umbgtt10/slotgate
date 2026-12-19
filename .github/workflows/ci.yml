@@ -50,6 +50,8 @@ jobs:
         if: matrix.stage == 'stage2'
         run: |
           cargo install --locked cargo-stern4rust
+          cargo install --locked cargo-grout4rust
+          cargo install --locked cargo-shuck4rust
           cargo install --locked cargo-dry4rust
           cargo install --locked cargo-crap4rust
           cargo install --locked cargo-twin4rust

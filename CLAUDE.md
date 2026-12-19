@@ -60,6 +60,8 @@ check of its own and seven installed cargo subcommands, in this order:
 |---|---|
 | Technology-free core | does `core` stay free of technology |
 | `cargo stern4rust` | do the house coding rules hold |
+| `cargo grout4rust` | do the house design rules hold |
+| `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
@@ -113,7 +115,8 @@ admit new ones, and at the same floor -- a baseline matches only at the floor it
 was recorded at:
 `cargo dry4rust --path "$PWD" --exclude "$PWD/xtask" --exclude "$PWD/core/tests" --exclude "$PWD/cli/tests" --min-nodes 25 --baseline "$PWD/dry4rust-baseline.json" baseline`.
 
-All forty stern4rust rules (cargo-stern4rust 0.27.0) apply, with nothing skipped, nothing
+All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.2.0's and
+cargo-shuck4rust 0.2.0's -- apply, with nothing skipped, nothing
 unconfigured and nothing baselined -- `stern4rust.toml` carries no `skip` and
 no `rules` selection. `docs/header.txt` holds the three-line header every `.rs`
 file carries, and `stern4rust.toml` names it -- in the config rather than the
@@ -143,6 +146,8 @@ streamed output says which.
 `cargo install just`
 `cargo install cargo-llvm-cov`
 `cargo install cargo-stern4rust`
+`cargo install cargo-grout4rust`
+`cargo install cargo-shuck4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`
