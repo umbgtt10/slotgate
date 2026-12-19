@@ -21,8 +21,10 @@ use xtask::gates::crap_gate::CrapGate;
 use xtask::gates::deny_gate::DenyGate;
 use xtask::gates::dry_gate::DryGate;
 use xtask::gates::gate::Gate;
+use xtask::gates::grout_gate::GroutGate;
 use xtask::gates::iceberg_gate::IcebergGate;
 use xtask::gates::shear_gate::ShearGate;
+use xtask::gates::shuck_gate::ShuckGate;
 use xtask::gates::stage2::Stage2;
 use xtask::gates::stern_gate::SternGate;
 use xtask::gates::twin_gate::TwinGate;
@@ -161,15 +163,16 @@ fn run_stage2() -> ExitCode {
     // a layout it is about to reject is one the later gates would measure for
     // nothing. The house rules reach xtask as well, so the crate that runs the
     // gates is held to them too.
-    let stern = SternGate::new(
-        &runner,
-        manifest_path.clone(),
-        vec![
-            String::from(CORE_PACKAGE),
-            String::from(CLI_PACKAGE),
-            String::from(XTASK_PACKAGE),
-        ],
-    );
+    let house_packages = vec![
+        String::from(CORE_PACKAGE),
+        String::from(CLI_PACKAGE),
+        String::from(XTASK_PACKAGE),
+    ];
+    let stern = SternGate::new(&runner, manifest_path.clone(), house_packages.clone());
+    // Right behind stern4rust and on the same packages, the design rules and
+    // the test rules: stern4rust's own until it split into three tools at 0.28.
+    let grout = GroutGate::new(&runner, manifest_path.clone(), house_packages.clone());
+    let shuck = ShuckGate::new(&runner, manifest_path.clone(), house_packages);
 
     // Third: every declared dependency used, in the section that uses it. Its
     // corrections edit manifests only, so they move nothing the gates behind it
@@ -216,7 +219,7 @@ fn run_stage2() -> ExitCode {
     );
 
     let gates: Vec<&dyn Gate> = vec![
-        &boundary, &stern, &shear, &dry, &crap, &twin, &iceberg, &deny,
+        &boundary, &stern, &grout, &shuck, &shear, &dry, &crap, &twin, &iceberg, &deny,
     ];
 
     match Stage2::new(gates).run() {
