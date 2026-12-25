@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use slotgate::execution::job::Job;
-use slotgate::execution::job_outcome::JobOutcome;
-use slotgate::execution::job_status::JobStatus;
+use slotgate::model::job::Job;
+use slotgate::model::job_outcome::JobOutcome;
+use slotgate::model::job_status::JobStatus;
 use slotgate::traits::job_executor::JobExecutor;
 use std::future::ready;
 use std::pin::Pin;

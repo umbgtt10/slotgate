@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 use crate::config::gate_config::GateConfig;
-use crate::execution::job::Job;
+use crate::model::job::Job;
 use alloc::vec::Vec;
 
 const JOB_PLACEHOLDER: &str = "{job}";

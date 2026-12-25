@@ -2,7 +2,6 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::config::config_failure::ConfigFailure;
 use crate::config::gate_config::GateConfig;
 use crate::config::job_list_builder::JobListBuilder;
 use crate::config::job_source::JobSource;
@@ -10,9 +9,10 @@ use crate::config::pre_build_resolver::PreBuildResolver;
 use crate::config::scan_cross_check::ScanCrossCheck;
 use crate::execution::gate_verdict::GateVerdict;
 use crate::execution::job_order::JobOrder;
-use crate::execution::job_outcome::JobOutcome;
 use crate::execution::outcome_line::OutcomeLine;
 use crate::execution::run_summary::RunSummary;
+use crate::model::config_failure::ConfigFailure;
+use crate::model::job_outcome::JobOutcome;
 use crate::traits::console::Console;
 use crate::traits::job_executor::JobExecutor;
 use crate::traits::pre_build::PreBuild;

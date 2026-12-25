@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 use crate::system::compiler_artifact_parser::CompilerArtifactParser;
-use slotgate::config::config_failure::ConfigFailure;
+use slotgate::model::config_failure::ConfigFailure;
 use slotgate::traits::pre_build::PreBuild;
 use std::pin::Pin;
 use tokio::process::Command;

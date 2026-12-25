@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use slotgate::execution::job_outcome::JobOutcome;
-use slotgate::execution::job_status::JobStatus;
+use slotgate::model::job_outcome::JobOutcome;
+use slotgate::model::job_status::JobStatus;
 use slotgate::traits::task_spawner::TaskSpawner;
 use slotgate_cli::execution::tokio_task_spawner::TokioTaskSpawner;
 use std::time::Duration;

@@ -7,9 +7,9 @@
 // that really kills it. What the runner decides is the core's to test; that the
 // launcher carries it out is this file's.
 
-use slotgate::execution::job::Job;
 use slotgate::execution::job_runner::JobRunner;
-use slotgate::execution::job_status::JobStatus;
+use slotgate::model::job::Job;
+use slotgate::model::job_status::JobStatus;
 use slotgate::ports::port_range::PortRange;
 use slotgate_cli::system::process_job_launcher::ProcessJobLauncher;
 use slotgate_cli::system::tokio_job_clock::TokioJobClock;

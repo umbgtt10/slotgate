@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `slotgate-core`'s modules follow its folders as one DAG, as
+  cargo-mudball4rust asks: what the ports carry moves into a new `model/`,
+  below `traits/`, and `LaunchedJob` into `traits/` beside the `RunningJob` it
+  holds, so `config/`, `execution/` and `traits/` no longer import each other
+  in a loop. **Breaking for a caller of `slotgate-core`**; a run's behaviour
+  is unchanged. Module paths, old -> new:
+  - `execution::job` -> `model::job`
+  - `execution::job_outcome` -> `model::job_outcome`
+  - `execution::job_status` -> `model::job_status`
+  - `execution::launch_request` -> `model::launch_request`
+  - `execution::environment_variable` -> `model::environment_variable`
+  - `config::config_failure` -> `model::config_failure`
+  - `config::read_failure` -> `model::read_failure`
+  - `config::rust_file` -> `model::rust_file`
+  - `execution::launched_job` -> `traits::launched_job`
+
 ## [0.9.0] - 2026-12-07
 
 `JobWatch` holds the job it watches, as stern4rust 0.27.0's

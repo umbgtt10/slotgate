@@ -83,6 +83,14 @@ implemented in cli and, for core's own tests, by fakes in `core/tests/support/`:
 | `JobLauncher` | a job's process, started | `ProcessJobLauncher` |
 | `RunningJob` | that process: waited on, killed, its stdout read | `ChildProcess` |
 
+What the ports carry sits in `core/src/model/`, below `traits/`: a `Job`, its
+`JobOutcome` and `JobStatus`, a `LaunchRequest` and its `EnvironmentVariable`s,
+`ConfigFailure`, `ReadFailure` and `RustFile`. `LaunchedJob`, which holds a
+`RunningJob`, sits in `traits/` beside it. So `config/` and `execution/` depend
+on `traits/` and `model/`, `traits/` on `model/` alone, and `execution/` on
+`config/` but never the reverse: the folder tree one DAG, as cargo-mudball4rust
+holds it.
+
 `ports/` in core is the other kind of port: network port ranges.
 
 ## Components

@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::config::config_failure::ConfigFailure;
 use crate::config::gate_config::GateConfig;
+use crate::model::config_failure::ConfigFailure;
 use crate::traits::test_lister::TestLister;
 use alloc::collections::BTreeSet;
 use alloc::string::String;

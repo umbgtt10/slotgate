@@ -5,7 +5,7 @@
 // Why a run's configuration could not be worked out, one variant per way it
 // fails, each said exactly as the run has always said it.
 
-use slotgate::config::config_failure::ConfigFailure;
+use slotgate::model::config_failure::ConfigFailure;
 
 #[test]
 fn to_string_of_a_jobs_file_naming_nothing_names_the_file() {

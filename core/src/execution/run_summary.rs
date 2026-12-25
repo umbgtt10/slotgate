@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 use crate::execution::gate_verdict::GateVerdict;
-use crate::execution::job_outcome::JobOutcome;
-use crate::execution::job_status::JobStatus;
+use crate::model::job_outcome::JobOutcome;
+use crate::model::job_status::JobStatus;
 use alloc::format;
 use alloc::string::String;
 

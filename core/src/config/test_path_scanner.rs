@@ -2,10 +2,10 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::config::config_failure::ConfigFailure;
 use crate::config::module_path::ModulePath;
-use crate::config::read_failure::ReadFailure;
 use crate::config::test_name_reader::TestNameReader;
+use crate::model::config_failure::ConfigFailure;
+use crate::model::read_failure::ReadFailure;
 use crate::traits::source_tree::SourceTree;
 use alloc::format;
 use alloc::string::String;

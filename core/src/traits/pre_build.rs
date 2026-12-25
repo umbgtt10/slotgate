@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::config::config_failure::ConfigFailure;
+use crate::model::config_failure::ConfigFailure;
 use alloc::boxed::Box;
 use alloc::string::String;
 use core::future::Future;

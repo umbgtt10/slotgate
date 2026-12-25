@@ -16,7 +16,7 @@ const RUST_EXTENSION: &str = "rs";
 // Sorted at every level, so one tree walks the same twice. Shuffling is a
 // separate decision, taken by `--random` and nothing else -- a walk that varied
 // on its own would make `--seed` a lie.
-use slotgate::config::read_failure::ReadFailure;
+use slotgate::model::read_failure::ReadFailure;
 
 pub struct RustFileFinder;
 

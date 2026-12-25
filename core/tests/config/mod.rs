@@ -2,7 +2,6 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-pub mod config_failure_tests;
 pub mod job_list_builder_tests;
 pub mod job_source_tests;
 pub mod module_path_tests;

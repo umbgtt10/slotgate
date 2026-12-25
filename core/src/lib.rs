@@ -9,5 +9,6 @@ extern crate alloc;
 
 pub mod config;
 pub mod execution;
+pub mod model;
 pub mod ports;
 pub mod traits;

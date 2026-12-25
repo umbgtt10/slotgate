@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 use crate::support::blocking::Blocking;
-use slotgate::execution::job_outcome::JobOutcome;
+use slotgate::model::job_outcome::JobOutcome;
 use slotgate::traits::task_spawner::TaskSpawner;
 use std::future::ready;
 use std::pin::Pin;

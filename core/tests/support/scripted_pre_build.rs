@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use slotgate::config::config_failure::ConfigFailure;
+use slotgate::model::config_failure::ConfigFailure;
 use slotgate::traits::pre_build::PreBuild;
 use std::future::ready;
 use std::pin::Pin;

@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::job_status::JobStatus;
+use crate::model::job_status::JobStatus;
 use crate::traits::job_clock::JobClock;
 use crate::traits::running_job::RunningJob;
 use alloc::boxed::Box;

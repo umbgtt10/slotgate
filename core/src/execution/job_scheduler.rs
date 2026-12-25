@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::job::Job;
-use crate::execution::job_outcome::JobOutcome;
 use crate::execution::job_runner::JobRunner;
+use crate::model::job::Job;
+use crate::model::job_outcome::JobOutcome;
 use crate::ports::port_range_allocator::PortRangeAllocator;
 use crate::traits::job_executor::JobExecutor;
 use crate::traits::slots::Slots;
