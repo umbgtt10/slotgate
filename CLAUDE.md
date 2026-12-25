@@ -50,11 +50,8 @@ development. It needs the network. A requirement in a manifest never moves, so a
 published crate's users can still resolve what they could; what it moves is
 committed on its own. Breaking versions are a separate decision, not taken here.
 
-Stage 2 is `cargo xtask stage2` -- a real crate under `xtask/`, gated like any
-other code, rather than a script. Each gate is a `Gate` implementation
-constructed against a `CommandRunner` trait, so the argument lists and the
-failure messages are covered by `xtask`'s own integration tests. It runs a
-check of its own and seven installed cargo subcommands, in this order:
+Stage 2 is `cargo xtask stage2`, which runs serge4rust's technology-free gate
+and then eleven installed cargo subcommands, in this order:
 
 | gate | asks |
 |---|---|
@@ -63,11 +60,25 @@ check of its own and seven installed cargo subcommands, in this order:
 | `cargo grout4rust` | do the house design rules hold |
 | `cargo shuck4rust` | do the house test rules hold |
 | `cargo shear` | is every declared dependency used, in the section that uses it |
+| `cargo octopus4rust` | does any struct holding injected collaborators write two of them on one path in more methods, or tangle them more, than a threshold or its baseline allows |
+| `cargo mudball4rust` | does every dependency, between files and between crates, follow the folder tree as one DAG, and has no crate grown more entangled |
 | `cargo dry4rust` | did this change add duplicated code |
 | `cargo crap4rust` | is any function complex and untested |
 | `cargo twin4rust` | does every source file have a mirrored test file |
 | `cargo iceberg4rust` | is any file's private implementation risk too high |
 | `cargo deny` | do the dependencies carry an advisory, a refused licence or a foreign source |
+
+Every gate, the stage that runs them in order and stops at the first failure,
+the command runner, the failures they report, crap4rust's JSON report and the
+commit scoring come from serge4rust, the house's gates as a library: crates.io
+`serge4rust = "0.3.7"`, declared in `[workspace.dependencies]`. `xtask` keeps
+`src/main.rs` alone -- which gates each stage runs, in what order, and this
+repository's constants: the packages, the thresholds, the boundary's rule,
+dry4rust's exclusions, baseline and floor, cargo-deny's three fetches. A gate
+that needs a change is changed in serge4rust and released, then taken here by
+its version; it is never patched in place. Until 2026-12-25 `xtask` held its
+own copy of every one of them, with 178 tests of its own; serge4rust's tests
+cover each.
 
 The technology-free gate runs **first**. It asks three things of `core`:
 its manifest names no crate in any section (an allow-list, empty for
@@ -76,7 +87,8 @@ which keeps `core/src` the compiler's to guard; and no file under `core/src`
 or `core/tests` reaches `std::{env,fs,io,net,os,process,thread}`, a printing
 macro, a file-system method of `Path` or `extern crate std`. Its fix moves code
 into `cli`, which changes what every gate behind it measures, and it needs no
-installed tool -- cargo metadata and the xtask's own syn. Its known gaps: a use
+installed tool: it is serge4rust's, reading cargo metadata and the sources
+with syn. Its known gaps: a use
 inside a macro's arguments is not seen, a method of one's own named like a
 file-system one is a false positive, and `include_str!`/`env!` are compile-time
 and allowed.
@@ -88,7 +100,7 @@ on.
 
 cargo-shear runs **third**: its corrections edit manifests only -- a
 dependency removed, or moved to the section that uses it -- so they change
-nothing the four behind it measure, and it takes a second. It runs `--locked`,
+nothing the gates behind it measure, and it takes a second. It runs `--locked`,
 reading the lock file and never writing it, and `--deny-warnings`, so an
 optional dependency no feature's code uses fails as an unused one does. A
 dependency it cannot see used -- linked only for what it provides, declared
@@ -97,7 +109,31 @@ only to switch on a feature, used only by generated code -- goes in
 its reason in the same table's `reasons`; there are none today. Pinned at
 1.14.0, as CI installs it.
 
-dry4rust runs **fourth** for the same reason: removing a duplicate moves code
+octopus4rust runs **after cargo-shear** and before mudball4rust, for
+stern4rust's reason: its corrections move methods off a struct and create
+files, which the folder rule then measures. It reads every member and measures
+each struct holding injected collaborators -- its arms -- by its crossings, the
+methods whose path writes two arms, and its knot, the arms each method writes
+beyond the first, and fails on a figure at a threshold (the tool's defaults) or
+above `octopus4rust-baseline.json`. No struct reached one when the gate arrived
+(2026-12-25), so there is no baseline file.
+
+mudball4rust runs **after cargo-shear**, whose corrections drop dependencies
+it reads, and before dry4rust, for stern4rust's reason: its corrections are
+files moved between folders and dependencies dropped. It reads every member and
+holds each import between a crate's files, and each dependency between the
+workspace's crates -- dev-dependencies included -- to one DAG that follows the
+folder tree: a subfolder never imports its parent folder's own files, and no
+folder's entries depend on each other in a loop. It ranks each crate and the
+workspace by NCCD, each file counted as its functions, and fails on an offence
+or a figure beyond `mudball4rust-baseline.json`. The repository reached zero
+offences when the gate arrived (2026-12-25): what core's ports carry moved into
+`core/src/model/`, below `traits/`, which broke the loop between `config/`,
+`execution/` and `traits/`. The baseline holds no offence, only the figures.
+Re-record it only to record figures lower, with the owner's permission:
+`cargo mudball4rust --write-baseline`.
+
+dry4rust runs **after mudball4rust** for the same reason: removing a duplicate moves code
 between files, which changes what the three behind it measure. It runs once
 from the workspace root over `core/src` and `cli/src`, so a copy from one crate
 into the other is seen, with `xtask`, `core/tests` and `cli/tests` excluded --
@@ -115,7 +151,7 @@ admit new ones, and at the same floor -- a baseline matches only at the floor it
 was recorded at:
 `cargo dry4rust --path "$PWD" --exclude "$PWD/xtask" --exclude "$PWD/core/tests" --exclude "$PWD/cli/tests" --min-nodes 25 --baseline "$PWD/dry4rust-baseline.json" baseline`.
 
-All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.2.0's and
+All the house rules -- cargo-stern4rust 0.29.0's, cargo-grout4rust 0.3.0's and
 cargo-shuck4rust 0.2.0's -- apply, with nothing skipped, nothing
 unconfigured and nothing baselined -- `stern4rust.toml` carries no `skip` and
 no `rules` selection. `docs/header.txt` holds the three-line header every `.rs`
@@ -148,6 +184,8 @@ streamed output says which.
 `cargo install cargo-stern4rust`
 `cargo install cargo-grout4rust`
 `cargo install cargo-shuck4rust`
+`cargo install cargo-octopus4rust`
+`cargo install cargo-mudball4rust`
 `cargo install cargo-dry4rust`
 `cargo install cargo-crap4rust`
 `cargo install cargo-twin4rust`
@@ -183,7 +221,7 @@ The repository is a workspace of three members:
 |---|---|---|---|
 | `core/` | `slotgate-core` | `slotgate` | every decision a run makes; `no_std`, no dependencies |
 | `cli/` | `slotgate` | `slotgate_cli` | the binary, `GateArgs`, `EntryPoint`, the executor and slot pool, the adapters |
-| `xtask/` | `xtask` | `xtask` | the gates |
+| `xtask/` | `xtask` | -- | which gates each stage runs, on serge4rust |
 
 `cli` depends on `core`, never the reverse. Keeping `xtask` out of the published
 crates' directories is load-bearing rather than tidy-minded. While the crate

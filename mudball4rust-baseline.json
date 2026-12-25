@@ -1,0 +1,22 @@
+{
+  "figures": [
+    {
+      "nccd": 2.043741804935511,
+      "scope": "slotgate-core"
+    },
+    {
+      "nccd": 1.6045814073169609,
+      "scope": "slotgate"
+    },
+    {
+      "nccd": 0.0,
+      "scope": "xtask"
+    },
+    {
+      "nccd": 17.95018831159168,
+      "scope": "workspace"
+    }
+  ],
+  "findings": [],
+  "version": 1
+}

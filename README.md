@@ -36,12 +36,16 @@ just stage2
 Both must be green before a change is complete, and both run the same way on
 Windows, Linux and macOS. Stage 1 is formatting, clippy and tests — cargo
 built-ins only, so it works on a fresh checkout with none of the tools below
-installed. Stage 2 is `cargo xtask stage2`, which runs, in order: a check of
-its own that the core stays technology-free, `cargo stern4rust` (house coding
-rules), `cargo shear` (every declared dependency used), `cargo dry4rust` (no
-duplication beyond `dry4rust-baseline.json`), `cargo crap4rust` (complexity
-against coverage), `cargo twin4rust` (every source file has a mirrored test
-file) and `cargo iceberg4rust` (file risk).
+installed. Stage 2 is `cargo xtask stage2`, which runs serge4rust's gates, in
+order: a check that the core stays technology-free, `cargo stern4rust`,
+`cargo grout4rust` and `cargo shuck4rust` (the house coding, design and test
+rules), `cargo shear` (every declared dependency used), `cargo octopus4rust`
+(no struct coordinating its collaborators beyond a threshold),
+`cargo mudball4rust` (every dependency following the folder tree as one DAG),
+`cargo dry4rust` (no duplication beyond `dry4rust-baseline.json`),
+`cargo crap4rust` (complexity against coverage), `cargo twin4rust` (every
+source file has a mirrored test file), `cargo iceberg4rust` (file risk) and
+`cargo deny` (advisories, licences and sources).
 
 The repository is a workspace of three members. `core/` is `slotgate-core`, the
 `slotgate` library: every decision a run makes, `no_std` and depending on no
@@ -61,11 +65,14 @@ Everything the two stages need, none of which ships with cargo:
 | `cargo-stern4rust` | `cargo install cargo-stern4rust` | stage 2 |
 | `cargo-grout4rust` | `cargo install cargo-grout4rust` | stage 2 |
 | `cargo-shuck4rust` | `cargo install cargo-shuck4rust` | stage 2 |
+| `cargo-octopus4rust` | `cargo install cargo-octopus4rust` | stage 2 |
+| `cargo-mudball4rust` | `cargo install cargo-mudball4rust` | stage 2 |
 | `cargo-dry4rust` | `cargo install cargo-dry4rust` | stage 2 |
 | `cargo-crap4rust` | `cargo install cargo-crap4rust` | stage 2 |
 | `cargo-twin4rust` | `cargo install cargo-twin4rust` | stage 2 |
 | `cargo-iceberg4rust` | `cargo install cargo-iceberg4rust` | stage 2 |
 | [`cargo-shear`](https://github.com/Boshen/cargo-shear) | `cargo install --locked cargo-shear --version 1.14.0` | stage 2 |
+| [`cargo-deny`](https://github.com/EmbarkStudios/cargo-deny) | `cargo install --locked cargo-deny --version 0.20.2` | stage 2 |
 
 `cargo-llvm-cov` and `llvm-tools` are what the CRAP gate needs; without them it
 fails with a bare exit code that says nothing about a missing install.
