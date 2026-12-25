@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 use crate::config::gate_config::GateConfig;
-use crate::execution::job::Job;
 use crate::execution::split_mix64::SplitMix64;
+use crate::model::job::Job;
 use crate::traits::console::Console;
 use crate::traits::seed_source::SeedSource;
 use alloc::format;

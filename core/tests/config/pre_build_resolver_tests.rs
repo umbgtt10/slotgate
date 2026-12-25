@@ -10,9 +10,9 @@
 use crate::support::blocking::Blocking;
 use crate::support::recording_console::RecordingConsole;
 use crate::support::scripted_pre_build::ScriptedPreBuild;
-use slotgate::config::config_failure::ConfigFailure;
 use slotgate::config::gate_config::GateConfig;
 use slotgate::config::pre_build_resolver::PreBuildResolver;
+use slotgate::model::config_failure::ConfigFailure;
 use std::sync::Arc;
 
 fn args_with_pre_build(target_name: Option<&str>) -> GateConfig {

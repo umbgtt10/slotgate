@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::job_outcome::JobOutcome;
+use crate::model::job_outcome::JobOutcome;
 use alloc::boxed::Box;
 use core::future::Future;
 use core::pin::Pin;

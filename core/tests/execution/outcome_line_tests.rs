@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use slotgate::execution::job_outcome::JobOutcome;
-use slotgate::execution::job_status::JobStatus;
 use slotgate::execution::outcome_line::OutcomeLine;
+use slotgate::model::job_outcome::JobOutcome;
+use slotgate::model::job_status::JobStatus;
 use std::time::Duration;
 
 fn outcome(status: JobStatus) -> JobOutcome {

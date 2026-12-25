@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::job::Job;
-use crate::execution::job_outcome::JobOutcome;
+use crate::model::job::Job;
+use crate::model::job_outcome::JobOutcome;
 use alloc::boxed::Box;
 use alloc::sync::Arc;
 use alloc::vec::Vec;

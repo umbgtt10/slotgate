@@ -6,7 +6,7 @@
 // subcommand, its exit code read as all three state it.
 
 use crate::process::command_runner_tests::FakeCommandRunner;
-use xtask::gates::house_rules::house_rules_command::HouseRulesCommand;
+use xtask::gates::house_rules_command::HouseRulesCommand;
 
 fn command(runner: &FakeCommandRunner) -> HouseRulesCommand<'_> {
     HouseRulesCommand::new(

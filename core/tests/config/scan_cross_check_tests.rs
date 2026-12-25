@@ -8,9 +8,9 @@
 
 use crate::support::blocking::Blocking;
 use crate::support::scripted_test_lister::ScriptedTestLister;
-use slotgate::config::config_failure::ConfigFailure;
 use slotgate::config::gate_config::GateConfig;
 use slotgate::config::scan_cross_check::ScanCrossCheck;
+use slotgate::model::config_failure::ConfigFailure;
 use std::sync::Arc;
 
 const BINARY: &str = "target/all_tests-abc";

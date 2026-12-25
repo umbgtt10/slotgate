@@ -7,6 +7,7 @@ pub mod held_slot;
 pub mod job_clock;
 pub mod job_executor;
 pub mod job_launcher;
+pub mod launched_job;
 pub mod pre_build;
 pub mod running_job;
 pub mod seed_source;

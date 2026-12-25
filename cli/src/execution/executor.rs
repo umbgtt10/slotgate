@@ -4,10 +4,10 @@
 
 use crate::execution::slot_pool::SlotPool;
 use crate::execution::tokio_task_spawner::TokioTaskSpawner;
-use slotgate::execution::job::Job;
-use slotgate::execution::job_outcome::JobOutcome;
 use slotgate::execution::job_runner::JobRunner;
 use slotgate::execution::job_scheduler::JobScheduler;
+use slotgate::model::job::Job;
+use slotgate::model::job_outcome::JobOutcome;
 use slotgate::ports::port_range_allocator::PortRangeAllocator;
 use slotgate::traits::job_executor::JobExecutor;
 use std::pin::Pin;

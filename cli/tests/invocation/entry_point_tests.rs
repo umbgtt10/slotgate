@@ -4,8 +4,8 @@
 
 use serde_json::json;
 use slotgate::execution::gate_verdict::GateVerdict;
-use slotgate::execution::job::Job;
 use slotgate::execution::job_order::JobOrder;
+use slotgate::model::job::Job;
 use slotgate_cli::invocation::entry_point::EntryPoint;
 use slotgate_cli::invocation::gate_args::GateArgs;
 use std::env::current_exe;

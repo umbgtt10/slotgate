@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 use crate::system::rust_file_finder::RustFileFinder;
-use slotgate::config::read_failure::ReadFailure;
-use slotgate::config::rust_file::RustFile;
+use slotgate::model::read_failure::ReadFailure;
+use slotgate::model::rust_file::RustFile;
 use slotgate::traits::source_tree::SourceTree;
 use std::fs::read_to_string;
 use std::path::Path;

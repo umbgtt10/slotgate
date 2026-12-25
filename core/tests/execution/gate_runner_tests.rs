@@ -18,15 +18,15 @@ use crate::support::scripted_job_executor::ScriptedJobExecutor;
 use crate::support::scripted_job_launcher::ScriptedJobLauncher;
 use crate::support::scripted_pre_build::ScriptedPreBuild;
 use crate::support::scripted_test_lister::ScriptedTestLister;
-use slotgate::config::config_failure::ConfigFailure;
 use slotgate::config::gate_config::GateConfig;
 use slotgate::execution::gate_runner::GateRunner;
 use slotgate::execution::gate_verdict::GateVerdict;
-use slotgate::execution::job::Job;
 use slotgate::execution::job_order::JobOrder;
 use slotgate::execution::job_runner::JobRunner;
 use slotgate::execution::job_scheduler::JobScheduler;
-use slotgate::execution::job_status::JobStatus;
+use slotgate::model::config_failure::ConfigFailure;
+use slotgate::model::job::Job;
+use slotgate::model::job_status::JobStatus;
 use slotgate::ports::port_range_allocator::PortRangeAllocator;
 use std::sync::Arc;
 

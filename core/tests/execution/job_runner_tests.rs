@@ -10,10 +10,10 @@
 use crate::support::blocking::Blocking;
 use crate::support::fake_job_clock::FakeJobClock;
 use crate::support::scripted_job_launcher::ScriptedJobLauncher;
-use slotgate::execution::environment_variable::EnvironmentVariable;
-use slotgate::execution::job::Job;
 use slotgate::execution::job_runner::JobRunner;
-use slotgate::execution::job_status::JobStatus;
+use slotgate::model::environment_variable::EnvironmentVariable;
+use slotgate::model::job::Job;
+use slotgate::model::job_status::JobStatus;
 use slotgate::ports::port_range::PortRange;
 use std::sync::Arc;
 use std::time::Duration;

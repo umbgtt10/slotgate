@@ -4,5 +4,6 @@
 
 mod config;
 mod execution;
+mod model;
 mod ports;
 mod support;

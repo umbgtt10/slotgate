@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::environment_variable::EnvironmentVariable;
+use crate::model::environment_variable::EnvironmentVariable;
 use alloc::string::String;
 use alloc::vec::Vec;
 

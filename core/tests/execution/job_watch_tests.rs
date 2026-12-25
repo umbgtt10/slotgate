@@ -5,8 +5,8 @@
 use crate::support::blocking::Blocking;
 use crate::support::fake_job_clock::FakeJobClock;
 use crate::support::scripted_running_job::ScriptedRunningJob;
-use slotgate::execution::job_status::JobStatus;
 use slotgate::execution::job_watch::JobWatch;
+use slotgate::model::job_status::JobStatus;
 use std::pin::pin;
 use std::sync::Arc;
 use std::sync::atomic::AtomicUsize;

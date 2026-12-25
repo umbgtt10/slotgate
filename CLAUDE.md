@@ -209,6 +209,7 @@ no behaviour, and twin4rust rejects a mirror nothing earns.
 |---|---|
 | `core/src/config/` | `core/tests/config/` |
 | `core/src/execution/` | `core/tests/execution/` |
+| `core/src/model/` | `core/tests/model/` |
 | `core/src/ports/` | `core/tests/ports/` |
 | `cli/src/execution/` | `cli/tests/execution/` |
 | `cli/src/invocation/` | `cli/tests/invocation/` |

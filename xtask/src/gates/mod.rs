@@ -10,7 +10,7 @@ pub mod dry_gate;
 pub mod gate;
 pub mod gate_failure;
 pub mod grout_gate;
-pub mod house_rules;
+pub mod house_rules_command;
 pub mod iceberg_gate;
 pub mod shear_gate;
 pub mod shuck_gate;

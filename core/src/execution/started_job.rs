@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::launched_job::LaunchedJob;
+use crate::traits::launched_job::LaunchedJob;
 use alloc::string::String;
 use core::time::Duration;
 

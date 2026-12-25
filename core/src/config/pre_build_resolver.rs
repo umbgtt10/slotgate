@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::config::config_failure::ConfigFailure;
 use crate::config::gate_config::GateConfig;
+use crate::model::config_failure::ConfigFailure;
 use crate::traits::console::Console;
 use crate::traits::pre_build::PreBuild;
 use alloc::format;

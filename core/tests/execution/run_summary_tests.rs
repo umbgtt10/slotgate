@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT
 
 use slotgate::execution::gate_verdict::GateVerdict;
-use slotgate::execution::job_outcome::JobOutcome;
-use slotgate::execution::job_status::JobStatus;
 use slotgate::execution::run_summary::RunSummary;
+use slotgate::model::job_outcome::JobOutcome;
+use slotgate::model::job_status::JobStatus;
 use std::time::Duration;
 
 fn outcome(name: &str, status: JobStatus) -> JobOutcome {

@@ -2,9 +2,9 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use slotgate::execution::job::Job;
 use slotgate::execution::job_runner::JobRunner;
-use slotgate::execution::job_status::JobStatus;
+use slotgate::model::job::Job;
+use slotgate::model::job_status::JobStatus;
 use slotgate::ports::port_range_allocator::PortRangeAllocator;
 use slotgate_cli::execution::executor::Executor;
 use slotgate_cli::system::process_job_launcher::ProcessJobLauncher;

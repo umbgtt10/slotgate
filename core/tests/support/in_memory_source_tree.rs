@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use slotgate::config::read_failure::ReadFailure;
-use slotgate::config::rust_file::RustFile;
+use slotgate::model::read_failure::ReadFailure;
+use slotgate::model::rust_file::RustFile;
 use slotgate::traits::source_tree::SourceTree;
 use std::collections::BTreeMap;
 

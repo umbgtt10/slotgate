@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::config::read_failure::ReadFailure;
-use crate::config::rust_file::RustFile;
+use crate::model::read_failure::ReadFailure;
+use crate::model::rust_file::RustFile;
 use alloc::string::String;
 use alloc::vec::Vec;
 

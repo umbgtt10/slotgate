@@ -2,7 +2,7 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use slotgate::execution::job_outcome::JobOutcome;
+use slotgate::model::job_outcome::JobOutcome;
 use slotgate::traits::task_spawner::TaskSpawner;
 use std::pin::Pin;
 use tokio::spawn;

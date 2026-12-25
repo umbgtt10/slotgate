@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT
 
 use crate::support::scripted_running_job::ScriptedRunningJob;
-use slotgate::execution::launch_request::LaunchRequest;
-use slotgate::execution::launched_job::LaunchedJob;
+use slotgate::model::launch_request::LaunchRequest;
 use slotgate::traits::job_launcher::JobLauncher;
+use slotgate::traits::launched_job::LaunchedJob;
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicUsize;

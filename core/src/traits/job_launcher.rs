@@ -2,8 +2,8 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::launch_request::LaunchRequest;
-use crate::execution::launched_job::LaunchedJob;
+use crate::model::launch_request::LaunchRequest;
+use crate::traits::launched_job::LaunchedJob;
 
 // Starts one job's process, its output going to files under the run's log
 // directory. A port, so what a job runner decides about a job can be tested

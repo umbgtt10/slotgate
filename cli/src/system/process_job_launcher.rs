@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT
 
 use crate::system::child_process::ChildProcess;
-use slotgate::execution::launch_request::LaunchRequest;
-use slotgate::execution::launched_job::LaunchedJob;
+use slotgate::model::launch_request::LaunchRequest;
 use slotgate::traits::job_launcher::JobLauncher;
+use slotgate::traits::launched_job::LaunchedJob;
 use std::fs::File;
 use std::fs::create_dir_all;
 use std::path::PathBuf;

@@ -10,7 +10,7 @@ pub mod dry_gate_tests;
 pub mod gate_failure_tests;
 pub mod gate_tests;
 pub mod grout_gate_tests;
-pub mod house_rules;
+pub mod house_rules_command_tests;
 pub mod iceberg_gate_tests;
 pub mod shear_gate_tests;
 pub mod shuck_gate_tests;

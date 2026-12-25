@@ -4,7 +4,7 @@
 
 use crate::gates::gate::Gate;
 use crate::gates::gate_failure::GateFailure;
-use crate::gates::house_rules::house_rules_command::HouseRulesCommand;
+use crate::gates::house_rules_command::HouseRulesCommand;
 use crate::process::command_runner::CommandRunner;
 
 const TOOL: &str = "shuck4rust";

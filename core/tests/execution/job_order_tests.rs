@@ -11,8 +11,8 @@
 use crate::support::fake_seed_source::FakeSeedSource;
 use crate::support::recording_console::RecordingConsole;
 use slotgate::config::gate_config::GateConfig;
-use slotgate::execution::job::Job;
 use slotgate::execution::job_order::JobOrder;
+use slotgate::model::job::Job;
 use std::sync::Arc;
 
 fn args_with(random: bool, seed: Option<u64>) -> GateConfig {

@@ -2,17 +2,17 @@
 // Licensed under the MIT License
 // SPDX-License-Identifier: MIT
 
-use crate::execution::environment_variable::EnvironmentVariable;
 use crate::execution::filesystem_safe_name::FilesystemSafeName;
-use crate::execution::job::Job;
-use crate::execution::job_outcome::JobOutcome;
 use crate::execution::job_watch::JobWatch;
-use crate::execution::launch_request::LaunchRequest;
-use crate::execution::launched_job::LaunchedJob;
 use crate::execution::started_job::StartedJob;
+use crate::model::environment_variable::EnvironmentVariable;
+use crate::model::job::Job;
+use crate::model::job_outcome::JobOutcome;
+use crate::model::launch_request::LaunchRequest;
 use crate::ports::port_range::PortRange;
 use crate::traits::job_clock::JobClock;
 use crate::traits::job_launcher::JobLauncher;
+use crate::traits::launched_job::LaunchedJob;
 use alloc::string::String;
 use alloc::string::ToString;
 use alloc::sync::Arc;
